@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>$(AssemblyName)</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>rmanuel</Authors>
+    <Company>rmanuel</Company>
+    <Description>Generador de Ids con estrategia HiLo (High-Low Sequence) en EF Cor para MySQL.</Description>
+    <PackageTags>efcore;mysql;hilo;identity;generator;sequence</PackageTags>
+    <RepositoryUrl>https://github.com/rmanuel7/efcore-mysql-hilo</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>rmanuel © 2025</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="..\..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+  
+</Project>

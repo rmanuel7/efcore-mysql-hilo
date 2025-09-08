@@ -1,0 +1,38 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{5D20AA90-6969-D8BD-9DCD-8634F4692FDA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HiLoConsoleSample", "samples\HiLoConsoleSample\HiLoConsoleSample.csproj", "{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RManuel.MySQL.EntityFrameworkCore.HiLo", "src\RManuel.MySQL.EntityFrameworkCore.HiLo\RManuel.MySQL.EntityFrameworkCore.HiLo.csproj", "{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
+		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5318D1F2-DB9B-4B23-9FEA-68F20ADC80DB}
+	EndGlobalSection
+EndGlobal
