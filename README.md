@@ -1,5 +1,10 @@
 # MySQL.EntityFrameworkCore.HiLo
 
+[![NuGet Version](https://img.shields.io/nuget/v/RManuel.MySQL.EntityFrameworkCore.HiLo.svg)](https://www.nuget.org/packages/RManuel.MySQL.EntityFrameworkCore.HiLo/)
+[![Build Status](https://github.com/rmanuel7/efcore-mysql-hilo/actions/workflows/build.yml/badge.svg)](https://github.com/rmanuel7/efcore-mysql-hilo/actions)
+[![License](https://img.shields.io/github/license/rmanuel7/efcore-mysql-hilo.svg)](LICENSE)
+
+
 `MySQL.EntityFrameworkCore.HiLo` es una extensión para **Entity Framework Core** que permite usar un generador de claves **HiLo** (High/Low pattern) emulado con una tabla en **MySQL**.
 
 Este enfoque mejora el rendimiento al generar IDs de manera **cliente-side** sin necesidad de consultar el servidor por cada inserción, y al mismo tiempo garantiza unicidad a nivel de base de datos.

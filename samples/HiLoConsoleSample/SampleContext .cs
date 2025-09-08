@@ -22,9 +22,10 @@ public class SampleContext : DbContext
             BlockSize = 10,
             TableName = "HiLo"
         });
+
         modelBuilder.Entity<Order>(b =>
         {
-            b.UseMySqlHiLoId("HiLo", blockSize: 20);
+            b.UseMySqlHiLoId(blockSize: 20);
         });
     }
 }

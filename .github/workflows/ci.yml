@@ -1,0 +1,29 @@
+name: Publish to NuGet
+
+on:
+  push:
+    branches: [ "main" ] # cada push a la rama main dispara el workflow.
+    tags:
+      - 'v*.*.*'   # automáticamente cuando crees un tag de versión (ej: v1.0.0)?
+
+jobs: # aquí defines un trabajo (job). 
+  publish: # En este caso lo llamamos publish
+    runs-on: ubuntu-latest # El código que compilas en tu Windows local (con dotnet build) es el mismo que se compila en ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4 # clona tu repo en el runner.
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4 # instala el SDK .NET 8
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Restore
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Pack
+      run: dotnet pack src\RManuel.MySQL.EntityFrameworkCore.HiLo\RManuel.MySQL.EntityFrameworkCore.HiLo.csproj -c Release
+

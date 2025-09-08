@@ -1,4 +1,4 @@
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -9,6 +9,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HiLoConsoleSample", "samples\HiLoConsoleSample\HiLoConsoleSample.csproj", "{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RManuel.MySQL.EntityFrameworkCore.HiLo", "src\RManuel.MySQL.EntityFrameworkCore.HiLo\RManuel.MySQL.EntityFrameworkCore.HiLo.csproj", "{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1A012032-C43E-4C7D-9608-CCB2E4DA6F56}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "HiLoxUnitTest", "HiLoxUnitTest", "{DA6494FD-30AF-4A55-BAB7-277E577BB20F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HiLoxUnitTest", "tests\HiLoxUnitTest\HiLoxUnitTest\HiLoxUnitTest.csproj", "{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,6 +30,10 @@ Global
 		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -31,6 +41,8 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{3F7F1B88-AD11-4318-C85F-0DE7FE47C9A1} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{BE8ED4AB-4E6D-7C86-D120-8633778B44A7} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{DA6494FD-30AF-4A55-BAB7-277E577BB20F} = {1A012032-C43E-4C7D-9608-CCB2E4DA6F56}
+		{91E3AEAA-62D7-4C3F-9A32-553C26D45A9C} = {DA6494FD-30AF-4A55-BAB7-277E577BB20F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5318D1F2-DB9B-4B23-9FEA-68F20ADC80DB}
