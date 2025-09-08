@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>$(AssemblyName)</PackageId>
-    <Version>1.0.0</Version>
+    <Version>$(PackageVersion)</Version>
     <Authors>rmanuel</Authors>
     <Company>rmanuel</Company>
     <Description>Generador de Ids con estrategia HiLo (High-Low Sequence) en EF Cor para MySQL.</Description>
