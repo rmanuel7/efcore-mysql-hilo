@@ -1,7 +1,7 @@
 # MySQL.EntityFrameworkCore.HiLo
 
 [![NuGet Version](https://img.shields.io/nuget/v/RManuel.MySQL.EntityFrameworkCore.HiLo.svg)](https://www.nuget.org/packages/RManuel.MySQL.EntityFrameworkCore.HiLo/)
-[![Build Status](https://github.com/rmanuel7/efcore-mysql-hilo/actions/workflows/build.yml/badge.svg)](https://github.com/rmanuel7/efcore-mysql-hilo/actions)
+[![Build Status](https://github.com/rmanuel7/efcore-mysql-hilo/actions/workflows/ci.yml/badge.svg)](https://github.com/rmanuel7/efcore-mysql-hilo/actions)
 [![License](https://img.shields.io/github/license/rmanuel7/efcore-mysql-hilo.svg)](LICENSE)
 
 
