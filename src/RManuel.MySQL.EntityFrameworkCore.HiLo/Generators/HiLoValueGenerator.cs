@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.ValueGeneration;
 
 namespace RManuel.MySQL.EntityFrameworkCore.HiLo.Generators
 {
-    /// <summary>
-    /// Genera valores para las propiedades cuando una entidad es agregada al contexto
+    /// <summary>    
+    /// Generador de valores basado en el patrón HiLo (High-Low) para claves primarias en MySQL cuando una entidad es agregada al contexto.
     /// </summary>
-    public class HiLoValueGenerator : ValueGenerator<long>
+    internal class HiLoValueGenerator : ValueGenerator<long>
     {
         private readonly string _entityName;
         private readonly string _tableName;
@@ -80,6 +80,49 @@ namespace RManuel.MySQL.EntityFrameworkCore.HiLo.Generators
 
             transaction.Commit();
             return nextHi;
+        }
+    }
+
+
+    /// <summary>
+    /// Generador de valores basado en el patrón HiLo (High-Low) para claves primarias en MySQL cuando una entidad es agregada al contexto.
+    /// </summary>
+    /// <typeparam name="TKey">Tipo de la clave a generar. Se recomienda usar <see cref="int"/> o <see cref="long"/>.</typeparam>
+    /// <remarks>
+    /// Este generador se basa en un contador global almacenado en la tabla HiLo y asigna bloques
+    /// de identificadores para cada entidad, reduciendo la contención en la base de datos y
+    /// evitando el uso de <c>AUTO_INCREMENT</c> de MySQL.
+    /// 
+    /// Internamente, utiliza un generador de tipo <see cref="long"/> y convierte los valores
+    /// al tipo <typeparamref name="TKey"/> especificado.
+    /// </remarks>
+    public class HiLoValueGenerator<TKey> : ValueGenerator<TKey>
+        where TKey : struct, IComparable<TKey>, IEquatable<TKey>
+    {
+        /// <summary>
+        /// Generador interno basado en <see cref="long"/>
+        /// </summary>
+        private readonly HiLoValueGenerator _inner;
+
+        /// <summary>
+        /// Inicializa una nueva instancia del generador HiLo para el tipo <typeparamref name="TKey"/>.
+        /// </summary>
+        /// <param name="entityName">Nombre de la entidad para la cual se generan los identificadores.</param>
+        /// <param name="tableName">Nombre de la tabla HiLo que contiene los valores de secuencia.</param>
+        /// <param name="blockSize">Cantidad de identificadores que se asignan en cada bloque. Por defecto es 10.</param>
+        public HiLoValueGenerator(string entityName, string tableName, int blockSize)
+        {
+            _inner = new HiLoValueGenerator(entityName, tableName, blockSize);
+        }
+
+        /// <inheritdoc/>
+        public override bool GeneratesTemporaryValues => _inner.GeneratesTemporaryValues;
+
+        /// <inheritdoc/>
+        public override TKey Next(EntityEntry entry)
+        {
+            var value = _inner.Next(entry); // devuelve long
+            return (TKey)Convert.ChangeType(value, typeof(TKey));
         }
     }
 }

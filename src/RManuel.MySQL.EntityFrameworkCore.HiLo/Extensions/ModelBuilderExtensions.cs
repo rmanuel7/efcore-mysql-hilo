@@ -71,10 +71,28 @@ namespace RManuel.MySQL.EntityFrameworkCore.HiLo.Extensions
 
             var entityName = typeof(TEntity).Name;
 
-            builder.Property<long>("Id")
-                   .ValueGeneratedOnAdd()
-                   .HasValueGenerator((_, __) =>
-                       new HiLoValueGenerator(entityName, _hiLoTableName, blockSize ?? _defaultBlockSize));
+            var idProperty = builder.Metadata.FindProperty("Id");
+            if (idProperty == null)
+                throw new InvalidOperationException($"La entidad {entityName} no tiene una propiedad 'Id'.");
+
+            if (idProperty.ClrType == typeof(long))
+            {
+                builder.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasValueGenerator((_, __) =>
+                        new HiLoValueGenerator<long>(entityName, _hiLoTableName, blockSize ?? _defaultBlockSize));
+            }
+            else if (idProperty.ClrType == typeof(int))
+            {
+                builder.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasValueGenerator((_, __) =>
+                        new HiLoValueGenerator<int>(entityName, _hiLoTableName, blockSize ?? _defaultBlockSize));
+            }
+            else
+            {
+                throw new NotSupportedException($"El tipo {idProperty.ClrType.Name} no está soportado para HiLo. Use 'int' o 'long'.");
+            }
 
             // Evitar que MySQL use Identity
             builder.Metadata.RemoveAnnotation("MySQL:ValueGenerationStrategy");

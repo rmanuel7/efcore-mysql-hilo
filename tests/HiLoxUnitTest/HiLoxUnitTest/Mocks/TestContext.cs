@@ -8,7 +8,8 @@ public class TestContext : DbContext
 {
     private readonly string _connectionString = "Server=localhost;Database=hilo_test;User=root;Password=MySQL-Server_8032";
 
-    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<LongOrder> LongOrders => Set<LongOrder>();
+    public DbSet<IntOrder> IntOrders => Set<IntOrder>();
 
     public TestContext(DbContextOptions<TestContext> options) : base(options) { }
 
@@ -27,9 +28,15 @@ public class TestContext : DbContext
             TableName = "hiLo"
         });
 
-        modelBuilder.Entity<Order>(b =>
+        modelBuilder.Entity<LongOrder>(b =>
         {
             b.UseMySqlHiLoId();
+            b.ToTable("long_orders");
+        });
+        modelBuilder.Entity<IntOrder>(b =>
+        {
+            b.UseMySqlHiLoId();
+            b.ToTable("int_orders");
         });
     }
 }

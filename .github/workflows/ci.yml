@@ -2,7 +2,8 @@ name: Publish to NuGet
 
 on:
   push:
-    branches: [ "main" ] # cada push a la rama main dispara el workflow.
+    branches:
+      - 'main' # cada push a la rama main dispara el workflow.
     tags:
       - 'v*.*.*'   # automáticamente cuando crees un tag de versión (ej: v1.0.0)?
 
@@ -12,22 +13,31 @@ jobs: # aquí defines un trabajo (job).
     strategy:
       matrix: # permite correr el mismo job varias veces con parámetros distintos (ej. distintos proyectos).
         project:
-          - src/RManuel.MySQL.EntityFrameworkCore.HiLo/RManuel.MySQL.EntityFrameworkCore.HiLo.csproj
+          - src/RManuel.MySQL.EntityFrameworkCore.HiLo
 
     steps:
-    - uses: actions/checkout@v4 # clona tu repo en el runner.
+      - uses: actions/checkout@v4 # clona tu repo en el runner.
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4 # instala el SDK .NET 8
-      with:
-        dotnet-version: 8.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4 # instala el SDK .NET 8
+        with:
+          dotnet-version: 8.0.x
+  
+      - name: Restore
+        run: dotnet restore
+  
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+  
+      - name: Pack
+        run: dotnet pack ${{ matrix.project }} -c Release -o ./artifacts
 
-    - name: Restore
-      run: dotnet restore
+      # Publicar en NuGet
+      - name: Publish to NuGet Packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
 
-    - name: Build
-      run: dotnet build --configuration Release --no-restore
-
-    - name: Pack
-      run: dotnet pack ${{ matrix.project }} -c Release
-
+      # Publicar en GitHub Packages
+      - name: Publish to GitHub Packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.GITHUB_TOKEN }} --source https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json

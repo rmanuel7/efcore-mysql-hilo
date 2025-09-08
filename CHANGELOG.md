@@ -8,6 +8,22 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+---
+
+## [1.1.0] - 2025-09-08
+
+### Características principales
+
+* **HiLo genérico**: ahora es posible usar `HiLoValueGenerator<TKey>` con tipos de clave **`int` y `long`**.
+* **Extensión `UseMySqlHiLoId`** actualizada para detectar automáticamente el tipo de `Id` y asignar el generador correcto.
+
+### Notas de compatibilidad
+
+* El tipo `Id` debe ser `int` o `long`. Otros tipos lanzarán `NotSupportedException`.
+* Se mantiene compatibilidad con la configuración existente en entidades con `long`.
+
+---
+
 ## [1.0.0] - 2025-09-08
 
 ### Características principales
